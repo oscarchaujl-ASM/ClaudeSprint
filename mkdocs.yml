@@ -1,0 +1,58 @@
+site_name: SPX Data Analyst — Knowledge Base
+site_description: AI SQL Agent knowledge base published via GitLab Pages
+site_url: ""
+
+theme:
+  name: material
+  palette:
+    primary: deep orange
+    accent: orange
+  features:
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: README.md
+  - Agent Guide: CLAUDE.md
+  - Knowledge Base:
+      - main-kb/CLAUDE.md
+  - Query KB:
+      - query-kb/CLAUDE.md
+  - User KB:
+      - user-kb/CLAUDE.md
+  - Skills:
+      - Analytics Project: skills/analytics-project/SKILL.md
+      - Pull Data: skills/pull-data/SKILL.md
+      - Check Data Map: skills/check-data-map/SKILL.md
+      - Trino Query Patterns: skills/trino-query-patterns/SKILL.md
+      - Trino Optimization: skills/trino-optimization/SKILL.md
+      - Trino API Usage: skills/trino-api-usage/SKILL.md
+      - CompassLLM Models: skills/compassllm-models/SKILL.md
+      - Smart Agent: skills/smart-agent/SKILL.md
+      - Analytical QA: skills/analytical-qa-patterns/SKILL.md
+      - Arbitration: skills/arbitration/SKILL.md
+      - AI Platform: skills/aip/SKILL.md
+      - SQLGlot Analysis: skills/sqlglot-analysis/SKILL.md
+  - Agents:
+      - Pull Data Exec: agents/pull-data-exec/AGENT.md
+      - Study Raw KB: agents/study-raw-kb/AGENT.md
+      - Study Raw Queries: agents/study-raw-queries/AGENT.md
+      - CompassLLM: agents/compassllm/AGENT.md
+      - Researcher: agents/researcher/AGENT.md
+      - arXiv Fetcher: agents/arxiv-fetcher/AGENT.md
