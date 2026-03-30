@@ -1,0 +1,117 @@
+# ── Credentials ──────────────────────────────────────────────────────────────
+*.env
+.env*
+
+# ── Claude Code local settings (machine-specific permissions — never share) ──
+.claude/settings.local.json
+
+
+# ── Python cache ──────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+
+# ── OS / editor noise ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+
+
+# =============================================================================
+# DATA — NEVER COMMIT (PII + Proprietary)
+# =============================================================================
+# All query outputs, live data snapshots, and pulled datasets contain:
+#   - Order IDs, shipment IDs
+#   - Lat/lng coordinates (buyer delivery addresses)
+#   - Driver IDs, driver names (when unblocked)
+#   - Timestamps of delivery events
+# None of this should ever be in version control.
+
+# ── Tabular data formats ──────────────────────────────────────────────────────
+**/*.csv
+**/*.tsv
+**/*.parquet
+**/*.feather
+**/*.npy
+**/*.npz
+**/*.h5
+**/*.hdf5
+**/*.pkl
+**/*.pickle
+
+# ── Spreadsheet formats ───────────────────────────────────────────────────────
+**/*.xlsx
+**/*.xls
+**/*.xlsm
+**/*.ods
+
+# ── Exceptions: specific reference files that are safe to commit ──────────────
+# (Add explicit !exceptions here if a CSV is ever needed in the repo)
+# Example: !claude-kb/reference/status_codes.csv
+
+
+# =============================================================================
+# ARCHIVES — never re-commit archived files
+# =============================================================================
+**/archive/
+
+
+# =============================================================================
+# RESEARCH — paper PDFs (paywalled) and data outputs
+# =============================================================================
+research/*.pdf
+research/**/*.pdf
+research/papers/**/data/
+research/papers/**/outputs/*.png
+research/papers/**/outputs/*.jpg
+
+
+# =============================================================================
+# PROJECTS — data and outputs directories at any nesting depth
+# =============================================================================
+# The /** pattern covers nested dirs like projects/foo/bar/data/
+projects/**/data/
+projects/**/outputs/
+# Loose files dropped directly in a project folder
+projects/*.csv
+projects/*.xlsx
+projects/*.parquet
+
+
+# =============================================================================
+# KB QUERY CACHE — live data snapshots used for schema learning
+# =============================================================================
+claude-kb/query-cache/
+
+
+# =============================================================================
+# RAW-KB — source documents (large binaries, internal reference docs)
+# =============================================================================
+raw-kb/*.csv
+raw-kb/*.xlsx
+raw-kb/*.pdf
+raw-kb/*.docx
+raw-kb/*.pptx
+
+
+# =============================================================================
+# ML / MODEL ARTIFACTS
+# =============================================================================
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+models/
+checkpoints/
+
+
+# =============================================================================
+# LOGS & TEMP
+# =============================================================================
+*.log
+*.tmp
+*.temp
+.ipynb_checkpoints/
+*.ipynb

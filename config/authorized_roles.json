@@ -1,0 +1,19 @@
+{
+  "roles": {
+    "admin": {
+      "description": "Full repo access. Can edit all folders including main-kb, query-kb, raw-kb, raw-queries, skills, agents, config.",
+      "members": []
+    },
+    "arbitrator": {
+      "description": "Can run the arbitration skill to ingest user-kb and query-kb into main-kb. Can edit main-kb during arbitration.",
+      "members": []
+    },
+    "user": {
+      "description": "Default role. Can edit projects/, research/, and own user-kb/{username}/ and raw-user/{username}/ subfolders.",
+      "members": "_all_"
+    }
+  },
+  "email_to_username": {
+    "_rule": "Split END_USER_EMAIL on '@', take left side. E.g. matheus.aaron@shopee.com → matheus.aaron"
+  }
+}
